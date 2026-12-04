@@ -91,3 +91,36 @@ Bu kontroller, modelin saha doğrulamasının yapıldığı anlamına gelmez.
 
 ## Sıradaki adım
 Saha krokisini tamamlamak, üç döngülük sinyal sürelerini ölçmek ve tek kolda 15 dakikalık deneme sayımını yaparak ham verileri depoya eklemek.
+
+
+Kroki
+Elle çizilmiş kavşak krokisi: `data/kroki.jpg` (___ yüklenecek).
+Faz süreleri
+Gündüz sabit süreli çalışma, ana bulvarın iki yönü eşzamanlı (saha gözlemi):
+Işık grubu	Yeşil (s)	Sarı (s)	Tüm kırmızı (s)	Kırmızı (s)	Döngü (s)
+Ana bulvar, iki yön	26	3	___	26	55
+Yan kollar ve kavşak girişi	___	___	___	___	___
+01.00–06.00 arası ışıklar sarı yanıp sönüyor (30 Kasım 2026, 01.45 araçla geçişte de gözlendi).
+3 döngünün ayrı ayrı kaydı: ___
+Yan kol süreleri ölçülmedi; modelde 23 s yeşil + 3 s sarı varsayıldı [doğrulanmalı].
+Saha sayımı
+Kol başına 15 dakikalık sayımlar, kırmızı süreler dâhil; 5 oturum: 25 Kasım 08.30 ve 18.00, 26 Kasım 13.00, 27 Kasım 10.30 ve 20.30. Yalnız otomobil sayıldı.
+Kol	Ortalama (otomobil/dk)	Saatlik karşılığı (×60)
+Ana yol, soldan sağa (yan katılımlardan önce)	29	1740
+Ana yol, sağdan sola (yan katılımlardan önce)	32	1920
+Sağ üstten ana yola bağlanan yan yol	6	360
+Üstten gelip merkeze girmeden ayrılan kol	8	480
+Üstten kavşak merkezine giren kol	17	1020
+Oturum bazındaki ham sayımlar: ___ (aktarılacak).
+Araç türü ayrımlı 15 dakikalık deneme sayımı (`data/sayim_formu.md`): ___ (yapılacak).
+Araç türü kararları
+Otomobil, ağır vasıta ve motosiklet ayrı sütunlarda sayılır.
+Scooter, elektrikli bisiklet ve triportör ayrı bir "diğer iki/üç tekerli" sütununda sayılır; SUMO'da ayrı `vType` (moped sınıfı) olarak modellenir.
+Polis, itfaiye ve ambulans sayılır ama ayrı işaretlenir; ilk model sürümünde dışarıda bırakılır.
+İlk saha senaryosu (V4)
+`Dispanser_v4/saha.sumocfg`: V3 ağı + ölçülen ana yol sinyali + otomobil ortalamaları, 1 saat, 5 tohum.
+Sonuç: model sayılan talebi taşıyamadı. Saat sonunda 1594–1716 araç ağa giremeden bekledi. Ana yolda soldan sağa ~%85, sağdan sola ~%64, üstten girişte ~%48 geçirilebildi. Bu bir kalibrasyon sorunudur, gerçek kavşak sonucu değildir. Kontrol edilecekler: üst giriş kolunun şerit sayısı, yan kol yeşil süreleri, kuyruğun her döngüde boşalıp boşalmadığı.
+Ortam
+SUMO: 1.28.0
+Python: ___
+TraCI: ___

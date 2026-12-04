@@ -60,7 +60,7 @@ Modeli ayarlamak ve doğrulamak için kullanılacak ölçümler ayrılacaktır.
 ## Hesaplama ortamı
 - İşletim sistemi: win11
 - SUMO sürümü: 1.28.0
-- Python sürümü: ___
+- Python sürümü: 3.14.0
 - Python–SUMO bağlantısı: `traci`
 - Diğer paketler: ___
 
@@ -141,5 +141,5 @@ Sonuç: model sayılan talebi taşıyamadı. Saat sonunda 1594–1716 araç ağa
 ## Ortam
 
 - SUMO: 1.28.0
-- Python: ___
-- TraCI: ___
+- Python: 3.14.0 (`py --version`)
+- TraCI: `import traci` başarılı (4 Aralık 2026); paket sürümü 0.0.0 olarak raporlanıyor, SUMO 1.28.0 ile bağlantı testi yapılacak.

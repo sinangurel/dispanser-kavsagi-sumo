@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SAYIMDAN SUMO AKISINA DONUSUM
+     saatlik akis (arac/sa) = 15 dakikalik toplam x 4
+     (veya: dakika ortalamasi x 60)
+     Ornek: 15 dk'da 435 otomobil -> 435 x 4 = 1740 arac/sa.
+
+     Su an elimizde yalniz OTOMOBIL ortalamalari var (5 oturum, kol basina 15 dk).
+     Agir vasita, motosiklet ve diger iki/uc tekerli SAYILMADI: bu akislar 0 birakildi
+     ve deneme sayimi gelince ___ yerlerine yazilacak.
+     Acil araclar (polis, itfaiye, ambulans) sayilir ama ilk model surumune EKLENMEZ. -->
+<routes>
+  <vType id="otomobil"    vClass="passenger"  length="5"    minGap="2.5" maxSpeed="13.89"/>
+  <vType id="agir_vasita" vClass="truck"      length="12"   minGap="3.0" maxSpeed="13.89"/>
+  <vType id="motosiklet"  vClass="motorcycle" length="2.2"  minGap="1.5" maxSpeed="13.89"/>
+  <!-- scooter, elektrikli bisiklet, triportor: ayri sinif, dusuk hiz -->
+  <vType id="diger_iki_uc_tekerli" vClass="moped" length="2.0" minGap="1.0" maxSpeed="6.94"/>
+
+  <route id="bati_dogu"   edges="ana_D1 ana_D2 ana_D3 ana_D4"/>
+  <route id="dogu_bati"   edges="ana_B1 ana_B2 ana_B3 ana_B4"/>
+  <route id="hamit_bati"  edges="hamit_giris ana_B2 ana_B3 ana_B4"/>
+  <route id="kuzey_bati"  edges="pehlivanli_giris sag_ayrilma sag_katilma ana_B4"/>
+  <route id="kuzey_dogu"  edges="pehlivanli_giris pehlivanli_merkez merkez_gecis ana_D3 ana_D4"/>
+  <route id="kuzey_asagi" edges="pehlivanli_giris pehlivanli_merkez merkez_gecis merkez_asagi akif_cikis"/>
+
+  <!-- OTOMOBIL: saha ortalamalari -->
+  <flow id="oto_bati_dogu"   type="otomobil" route="bati_dogu"   begin="0" end="3600" vehsPerHour="1740" departLane="best" departSpeed="max"/>
+  <flow id="oto_dogu_bati"   type="otomobil" route="dogu_bati"   begin="0" end="3600" vehsPerHour="1920" departLane="best" departSpeed="max"/>
+  <flow id="oto_hamit_bati"  type="otomobil" route="hamit_bati"  begin="0" end="3600" vehsPerHour="360"  departLane="best" departSpeed="max"/>
+  <flow id="oto_kuzey_bati"  type="otomobil" route="kuzey_bati"  begin="0" end="3600" vehsPerHour="480"  departLane="best" departSpeed="max"/>
+  <!-- 17/dk = 1020/sa; sola/asagi payi olculmedi, %50-%50 varsayim [dogrulanmali] -->
+  <flow id="oto_kuzey_dogu"  type="otomobil" route="kuzey_dogu"  begin="0" end="3600" vehsPerHour="510"  departLane="best" departSpeed="max"/>
+  <flow id="oto_kuzey_asagi" type="otomobil" route="kuzey_asagi" begin="0" end="3600" vehsPerHour="510"  departLane="best" departSpeed="max"/>
+
+  <!-- DIGER TURLER: deneme sayimi yapilinca ___ yerine (15 dk toplam x 4) yazilacak.
+       Ornek (sayilan kol ana yol soldan saga ise):
+  <flow id="agir_bati_dogu"  type="agir_vasita"          route="bati_dogu" begin="0" end="3600" vehsPerHour="___"/>
+  <flow id="moto_bati_dogu"  type="motosiklet"           route="bati_dogu" begin="0" end="3600" vehsPerHour="___"/>
+  <flow id="diger_bati_dogu" type="diger_iki_uc_tekerli" route="bati_dogu" begin="0" end="3600" vehsPerHour="___"/>
+  -->
+</routes>

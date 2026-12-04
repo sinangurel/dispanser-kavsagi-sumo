@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Saha gozlemi: ana bulvarin iki yonu eszamanli, 26 s yesil + 3 s sari + 26 s kirmizi (cevrim 55 s).
+     Yan kol yesil/sari sureleri (23 s + 3 s) OLCULMEDI: ana yol kirmizisini dolduran varsayimdir [dogrulanmali]. -->
+<tlLogics>
+    <tlLogic id="C" type="static" programID="saha" offset="0">
+        <phase duration="26" state="rrGGGGr"/>
+        <phase duration="3"  state="rryyyyr"/>
+        <phase duration="23" state="GGrrrrG"/>
+        <phase duration="3"  state="yyrrrry"/>
+    </tlLogic>
+    <tlLogic id="NE" type="static" programID="saha" offset="0">
+        <phase duration="26" state="rGGG"/>
+        <phase duration="3"  state="ryyy"/>
+        <phase duration="23" state="Grrr"/>
+        <phase duration="3"  state="yrrr"/>
+    </tlLogic>
+    <tlLogic id="SE" type="static" programID="saha" offset="0">
+        <phase duration="26" state="rGG"/>
+        <phase duration="3"  state="ryy"/>
+        <phase duration="23" state="Grr"/>
+        <phase duration="3"  state="yrr"/>
+    </tlLogic>
+    <tlLogic id="R_stop" type="static" programID="saha" offset="0">
+        <phase duration="29" state="r"/>
+        <phase duration="23" state="G"/>
+        <phase duration="3"  state="y"/>
+    </tlLogic>
+</tlLogics>

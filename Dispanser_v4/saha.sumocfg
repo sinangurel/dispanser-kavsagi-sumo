@@ -1,0 +1,11 @@
+<configuration>
+  <input>
+    <net-file value="kavsak_v3.net.xml"/>
+    <route-files value="saha_ortalama.rou.xml"/>
+    <additional-files value="sinyal_saha.tll.xml,olcum.add.xml"/>
+  </input>
+  <time><begin value="0"/><end value="5400"/></time>
+  <processing><time-to-teleport value="-1"/></processing>
+  <random_number><seed value="1"/></random_number>
+  <gui_only><delay value="50"/></gui_only>
+</configuration>

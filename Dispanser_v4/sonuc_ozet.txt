@@ -1,0 +1,16 @@
+Kol | saha talebi (arac/sa) | simulasyonda cikan (0-3600 s, 5 tohum ort.)
+ana_D1               1740     1475  (min 1471, max 1481)
+ana_B1               1920     1238  (min 1182, max 1297)
+hamit_giris           360      355  (min 355, max 356)
+pehlivanli_giris     1500      718  (min 711, max 725)
+sag_ayrilma           480      228  (min 226, max 230)
+pehlivanli_merkez    1020      484  (min 480, max 489)
+3600. saniyede giris bekleyen arac (tohum basina): [1630, 1716, 1594, 1659, 1685]
+Ortalama zaman kaybi s/arac:
+  f_bati_dogu       113.2  n=1740
+  f_dogu_bati       115.9  n=1920
+  f_hamit_bati       53.6  n=360
+  f_kuzey_asagi      89.9  n=361
+  f_kuzey_bati       82.0  n=342
+  f_kuzey_dogu      105.0  n=361
+Not: zaman kaybi yalnizca yolculugunu bitiren araclar icindir; aga giremeyen araclarin beklemesi dahil degildir.

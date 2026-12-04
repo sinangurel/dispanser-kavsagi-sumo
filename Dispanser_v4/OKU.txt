@@ -1,0 +1,26 @@
+DISPANSER V4 - SAHA SAYIMLARI VE OLCULEN ANA YOL SINYALI ILE ILK SENARYO
+
+Acmak: klasoru cikarin, SUMO-GUI > File > Open Simulation > saha.sumocfg, Play.
+Ag: kavsak_v3.net.xml (V3 ile ayni geometri, degisiklik yok).
+
+Saha verisi (5 oturum x 15 dk, 25-27 Kasim 2026; kol basina ortalama):
+  Ana yol soldan saga (ana_D1)          29 otomobil/dk = 1740/sa
+  Ana yol sagdan sola (ana_B1)          32 otomobil/dk = 1920/sa
+  Sag ust yan yol (hamit_giris)          6 otomobil/dk =  360/sa
+  Merkeze girmeden ayrilan kol           8 otomobil/dk =  480/sa
+  Ustten merkeze giren kol              17 otomobil/dk = 1020/sa
+Ana yol sinyali (iki yon eszamanli): 26 s yesil + 3 s sari + 26 s kirmizi = 55 s cevrim.
+01.00-06.00 sari yanip sonme; bu senaryo gunduz sabit sureli calismayi temsil eder.
+
+VARSAYIMLAR [dogrulanmali]:
+  - Yan kol yesil/sari: 23 s + 3 s (ana yol kirmizisini doldurur; olculmedi).
+  - Merkeze giren 17/dk'nin sola (ana yol) / asagi (Akif) payi %50-%50.
+  - Sag alttan giris, guneybati giris ve ana yoldan Hamit'e donus sayilmadi -> 0.
+  - Seritler ve mesafeler sematik (V3).
+
+SONUC (1 saat talep, 5 tohum): sonuc_ozet.txt
+  Model sayilan talebi tasiyamiyor: saat sonunda 1594-1716 arac aga hic giremeden bekliyor.
+  Ana yol D1 ~%85, B1 ~%64, ust giris ~%48 oraninda gecirilebildi.
+  Bu bir model/veri tutarsizligidir, gercek kavsak sonucu degildir. Kontrol edilecekler:
+  ust giris kolunun serit sayisi, yan kol yesil sureleri, sahada kuyrugun her cevrimde
+  bosalip bosalmadigi.

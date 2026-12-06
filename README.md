@@ -143,3 +143,28 @@ Sonuç: model sayılan talebi taşıyamadı. Saat sonunda 1594–1716 araç ağa
 - SUMO: 1.28.0
 - Python: 3.14.0 (`py --version`)
 - TraCI: `import traci` başarılı (4 Aralık 2026); paket sürümü 0.0.0 olarak raporlanıyor, SUMO 1.28.0 ile bağlantı testi yapılacak.
+
+## Literatür özeti
+
+Science AI Journal ile "adaptive traffic signal control SUMO intersection delay" araması sonucunda 13 çalışma karşılaştırıldı (4 Aralık 2026). Bu çalışmalar pekiştirmeli öğrenme, kuyruk teorisi, Markov zinciri analizi, dijital ikiz ve sensör ağı tabanlı yöntemlerle kavşak sinyal performansını iyileştirmeyi hedefliyor; en sık kullanılan başarım ölçütleri araç gecikmesi ve seyahat/bekleme süresidir. SUMO, çalışmaların çoğunda doğrulama ortamı olarak kullanılmıştır (ör. DeepSIGNAL-ITS, FLDQN). Projeye en yakın çalışma, izole kavşakta gecikme ve optimum çevrim süresini analitik olarak inceleyen Markov gecikme yaklaşımıdır (Transportation Research Record, 2026); izole kavşakta toplam gecikmeyi azaltan dijital ikiz tabanlı uyarlamalı kontrol de (Sustainability, 2024) benzer ölçütü kullanır. Karşılaştırılan çalışmaların neredeyse tamamı simülasyona dayanır ve yalnız birinde sahada toplanmış trafik verisi kullanılmıştır; bu proje, gerçek bir kavşakta (Kırıkkale Dispanser Kavşağı) sahada sayılan trafikle beslenen SUMO modeli üzerinden sabit süreli ve uyarlamalı planı gecikme ve kuyruk ile karşılaştırarak bu boşluğa katkı sunmayı amaçlar.
+
+### Kaynaklar
+1. X. Yue, Y. Zhang, Z. Li, Y. Zhou, "Signal Timing Optimization for Mixed Connected Automated Traffic Based on a Markov Delay Approximation," *Transportation Research Record*, 2026. doi:10.1177/03611981261475645
+2. H. Zhu, F. Sun, K. Tang, H. Wu, J. H. Feng, Z. Tang, "Digital Twin-Enhanced Adaptive Traffic Signal Framework under Limited Synchronization Conditions," *Sustainability*, 2024. doi:10.3390/su16135502
+3. M. M. Medvei, A.-V. Bordei, Ș. L. Niță, N. Ţăpuş, "DeepSIGNAL-ITS—Deep Learning Signal Intelligence for Adaptive Traffic Signal Control in Intelligent Transportation Systems," *Applied Sciences*, 2025. doi:10.3390/app15179396
+4. G. Zhang, F. Chang, H. Huang, Z. Zhou, "Dual-Objective Reinforcement Learning-Based Adaptive Traffic Signal Control for Decarbonization and Efficiency Optimization," *Mathematics*, 2024. doi:10.3390/math12132056
+5. A. W. Mamond, M. Kundroo, S. Yoo, S. Kim, T. Kim, "FLDQN: Cooperative Multi-Agent Federated Reinforcement Learning for Solving Travel Time Minimization Problems in Dynamic Environments Using SUMO Simulation," *Sensors*, 2025. doi:10.3390/s25030911
+
+## Uyarlamalı kontrolcü (ilk sürüm)
+
+`Dispanser_v4/uyarlamali_kontrol.py`: Python–TraCI ile bulanık mantıklı yeşil süre kontrolcüsü.
+
+- Ana bulvarın iki yönü sahadaki gibi eşzamanlı; faz sırası ana yeşil → sarı (3 s) → yan yeşil → sarı (3 s).
+- En az süreden sonra her saniye iki giriş okunur: yeşil alan yaklaşımda şerit başına araç (Qg) ve kırmızıda bekleyen yaklaşımda şerit başına duran araç (Qr).
+- Üçgen üyelik fonksiyonları (Az/Orta/Çok), 9 kurallı tablo ve ağırlıklı ortalama ile "uzat" derecesi (0–1) hesaplanır; 0,5 altında ya da en çok yeşile ulaşınca faz biter.
+- Sınırlar (tasarım parametresi): ana yeşil 10–50 s, yan yeşil 8–40 s.
+- Sabit plan: ana 26 s (sahada ölçüldü), yan 23 s (varsayım).
+
+Çalıştırma: `Dispanser_v4` klasöründe `py uyarlamali_kontrol.py` (5 tohum, %100 ve %70 talep). İzlemek için: `py uyarlamali_kontrol.py --gui --mod bulanik --tohum 1 --olcek 0.7`.
+
+İlk sonuç (`Dispanser_v4/sonuclar/OZET.md`): %70 talepte ortalama gecikme sabit planda 189,8 s/araç, bulanık kontrolde 144,0 s/araç (%24,1 azalma; 5 tohum). %100 talepte iki yöntemde de araçlar süre içinde boşalmadığından fark sonuç olarak kullanılmıyor. Model henüz kalibre edilmediği için bu sayılar yöntemin çalıştığını gösterir, Dispanser için nihai sonuç değildir.

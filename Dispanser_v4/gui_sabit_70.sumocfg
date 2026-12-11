@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Dispanser Kavsagi - SABIT SURELI plan (sahada olculen 26 s ana yesil; yan 23 s varsayim)
+     Saha talebinin %70'i, tohum 1. SUMO-GUI > File > Open Simulation ile acip Play'e basin. -->
+<configuration>
+    <input>
+        <net-file value="kavsak_v3.net.xml"/>
+        <route-files value="saha_ortalama.rou.xml"/>
+        <additional-files value="sinyal_saha.tll.xml,olcum.add.xml"/>
+    </input>
+    <output>
+        <tripinfo-output value="gui_sabit_tripinfo.xml"/>
+        <summary-output value="gui_sabit_ozet.xml"/>
+    </output>
+    <time>
+        <begin value="0"/>
+        <end value="5400"/>
+    </time>
+    <processing>
+        <time-to-teleport value="-1"/>
+        <scale value="0.7"/>
+    </processing>
+    <random_number>
+        <seed value="1"/>
+    </random_number>
+    <gui_only>
+        <gui-settings-file value="gorunum_sabit.xml"/>
+    </gui_only>
+</configuration>

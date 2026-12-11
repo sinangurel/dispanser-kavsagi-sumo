@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Dispanser Kavsagi - BULANIK MANTIKLI UYARLAMALI plan: kontrolcunun tohum 1'de verdigi faz surelerinin kaydi
+     (sinyal_bulanik_kayit.tll.xml), saha talebinin %70'i. Python gerektirmez. SUMO-GUI > File > Open Simulation, Play. -->
+<configuration>
+    <input>
+        <net-file value="kavsak_v3.net.xml"/>
+        <route-files value="saha_ortalama.rou.xml"/>
+        <additional-files value="sinyal_bulanik_kayit.tll.xml,olcum.add.xml"/>
+    </input>
+    <output>
+        <tripinfo-output value="gui_bulanik_tripinfo.xml"/>
+        <summary-output value="gui_bulanik_ozet.xml"/>
+    </output>
+    <time>
+        <begin value="0"/>
+        <end value="5400"/>
+    </time>
+    <processing>
+        <time-to-teleport value="-1"/>
+        <scale value="0.7"/>
+    </processing>
+    <random_number>
+        <seed value="1"/>
+    </random_number>
+    <gui_only>
+        <gui-settings-file value="gorunum_bulanik.xml"/>
+    </gui_only>
+</configuration>

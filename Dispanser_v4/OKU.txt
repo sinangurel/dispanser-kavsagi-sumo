@@ -1,26 +1,31 @@
-DISPANSER V4 - SAHA SAYIMLARI VE OLCULEN ANA YOL SINYALI ILE ILK SENARYO
+DISPANSER KAVSAGI - SUMO MODELI (V4)
+====================================
 
-Acmak: klasoru cikarin, SUMO-GUI > File > Open Simulation > saha.sumocfg, Play.
-Ag: kavsak_v3.net.xml (V3 ile ayni geometri, degisiklik yok).
+Ag: kavsak_v3.net.xml   (NETEDIT ile acilabilir: File > Open Network)
+    dispanser_netedit.net.xml = ayni agin NETEDIT 1.28'de acilip kaydedilmis hali (sonuclar ayni)
+Talep: saha_ortalama.rou.xml (5 oturum x 15 dk saha sayimi, 25-27 Kasim 2026)
+Sabit sinyal: sinyal_saha.tll.xml (ana 26 s yesil + 3 s sari; yan 23 s + 3 s, yan sureleri varsayim)
 
-Saha verisi (5 oturum x 15 dk, 25-27 Kasim 2026; kol basina ortalama):
-  Ana yol soldan saga (ana_D1)          29 otomobil/dk = 1740/sa
-  Ana yol sagdan sola (ana_B1)          32 otomobil/dk = 1920/sa
-  Sag ust yan yol (hamit_giris)          6 otomobil/dk =  360/sa
-  Merkeze girmeden ayrilan kol           8 otomobil/dk =  480/sa
-  Ustten merkeze giren kol              17 otomobil/dk = 1020/sa
-Ana yol sinyali (iki yon eszamanli): 26 s yesil + 3 s sari + 26 s kirmizi = 55 s cevrim.
-01.00-06.00 sari yanip sonme; bu senaryo gunduz sabit sureli calismayi temsil eder.
+1) SABIT SURELI PLAN (Python gerekmez)
+   - sabit_gui_calistir.bat'a cift tiklayin, ya da
+   - SUMO-GUI > File > Open Simulation > gui_sabit_70.sumocfg, sonra Play.
+   Saha talebinin %70'i, tohum 1. Ciktilar: gui_sabit_tripinfo.xml, gui_sabit_ozet.xml,
+   ekran goruntuleri ekran_sabit_t1800.png.
 
-VARSAYIMLAR [dogrulanmali]:
-  - Yan kol yesil/sari: 23 s + 3 s (ana yol kirmizisini doldurur; olculmedi).
-  - Merkeze giren 17/dk'nin sola (ana yol) / asagi (Akif) payi %50-%50.
-  - Sag alttan giris, guneybati giris ve ana yoldan Hamit'e donus sayilmadi -> 0.
-  - Seritler ve mesafeler sematik (V3).
+2) BULANIK MANTIKLI UYARLAMALI PLAN
+   a) Python gerekmeden: SUMO-GUI > File > Open Simulation > gui_bulanik_70.sumocfg, sonra Play.
+      Bu senaryo, kontrolcunun tohum 1'de verdigi faz surelerinin kaydini (sinyal_bulanik_kayit.tll.xml)
+      oynatir; sonucu canli kontrolcuyle birebir aynidir (3529 arac, 144,2 s/arac).
+      Ciktilar: gui_bulanik_tripinfo.xml, gui_bulanik_ozet.xml, ekran_bulanik_t1800.png
+   b) Canli kontrolcu (Python + TraCI): bulanik_gui_calistir.bat'a cift tiklayin.
+      Ciktilar: sonuclar\karsilastirma_gui.csv, sonuclar\bulanik_o70_t1\
 
-SONUC (1 saat talep, 5 tohum): sonuc_ozet.txt
-  Model sayilan talebi tasiyamiyor: saat sonunda 1594-1716 arac aga hic giremeden bekliyor.
-  Ana yol D1 ~%85, B1 ~%64, ust giris ~%48 oraninda gecirilebildi.
-  Bu bir model/veri tutarsizligidir, gercek kavsak sonucu degildir. Kontrol edilecekler:
-  ust giris kolunun serit sayisi, yan kol yesil sureleri, sahada kuyrugun her cevrimde
-  bosalip bosalmadigi.
+3) TAM KARSILASTIRMA (5 tohum, %70 ve %100 talep, pencere acmadan)
+   py uyarlamali_kontrol.py                # sonuclar\karsilastirma.csv
+   py uyarlamali_kontrol.py --olcek 0.7 --emisyon   # CO2 ile
+
+Beklenen (tohum 1, %70 talep): sabit 210,8 s/arac; bulanik 144,2 s/arac.
+5 tohum ortalamasi: 189,8 -> 144,0 s/arac (%24,1 azalma, p = 0,019).
+
+Not: Model henuz tam kalibre edilmedi; saha talebinin tamaminda araclar sure icinde bosalamiyor.
+Dogrulanacaklar: ust giris kolunun serit sayisi, yan kol yesil sureleri, donus paylari.
